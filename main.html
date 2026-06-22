@@ -21,6 +21,23 @@
   </script>
   <style>
     body { font-family: 'Inter', sans-serif; background: #f8fbff; }
+    
+    @keyframes pageOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.98) translateY(20px); }
+    }
+    @keyframes pageIn {
+      0% { opacity: 0; transform: scale(0.98) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(79, 70, 229, 0.3)); }
+      50% { filter: drop-shadow(0 0 15px rgba(79, 70, 229, 0.5)); }
+    }
+    
+    body.page-exit { animation: pageOut 0.35s cubic-bezier(0.87, 0, 0.13, 1) forwards; }
+    body { animation: pageIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    
     .card-soft { background: rgba(255, 255, 255, 0.92); }
     .hero-shape { background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.15), transparent 38%), radial-gradient(circle at bottom right, rgba(234, 88, 12, 0.14), transparent 34%); }
     .bubble { transition: transform 0.35s ease; }
@@ -33,6 +50,52 @@
     .accent-pill { background: linear-gradient(135deg, #f97316, #fb7185); }
     .accent-pill-soft { background: linear-gradient(135deg, #22c55e, #38bdf8); }
     .section-title { letter-spacing: 0.06em; }
+    
+    .nav-btn { position: relative; overflow: hidden; }
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .nav-btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(79, 70, 229, 0.15); }
+    .nav-btn:active { transform: scale(0.98); }
+    
+    @keyframes heroSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroSlideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes heroSlideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .hero-title { animation: heroSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards; }
+    .hero-subtitle { animation: heroSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards; }
+    .hero-buttons { animation: heroSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards; }
+    .hero-image { animation: float 3s ease-in-out infinite; }
+    .hero-stat { animation: heroSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+    .hero-stat:nth-child(1) { animation-delay: 0.4s; }
+    .hero-stat:nth-child(2) { animation-delay: 0.5s; }
+    .hero-stat:nth-child(3) { animation-delay: 0.6s; }
   </style>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden">
@@ -51,7 +114,10 @@
         <a href="#projects" class="hover:text-slate-900 transition">Proyek</a>
         <a href="#contact" class="hover:text-slate-900 transition">Kontak</a>
       </nav>
-      <a href="#contact" class="hidden md:inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm hover:shadow-md transition">Mari Berkenalan</a>
+      <div class="hidden md:flex items-center gap-3">
+        <button onclick="navigateWithAnimation('project.html')" class="nav-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition">My Project</button>
+        <a href="#contact" class="nav-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition">Mari Berkenalan</a>
+      </div>
     </div>
   </header>
 
@@ -65,29 +131,29 @@
             Siswa TKJ yang kreatif dan penuh semangat
           </div>
           <div class="space-y-5">
-            <h1 class="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+            <h1 class="hero-title text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
               Halo! Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 to-sky-500">Muhammad Zizaudin Zidane</span>
             </h1>
-            <p class="max-w-xl text-lg leading-8 text-slate-600">
+            <p class="hero-subtitle max-w-xl text-lg leading-8 text-slate-600">
               Saya suka membuat desain berwarna, proyek keren, dan belajar teknologi jaringan komputer & pemrograman di lingkungan sekolah. Cocok untuk anak sekolah yang ingin tampil ceria dan profesional.
             </p>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class="hero-buttons grid gap-4 sm:grid-cols-2">
             <a href="#projects" class="btn-primary inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-lg shadow-sky-200/70">Lihat Proyek</a>
             <a href="#contact" class="btn-secondary inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold">Hubungi Saya</a>
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+            <div class="hero-stat rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
               <p class="text-3xl font-bold text-slate-950">5+</p>
               <p class="mt-2 text-sm text-slate-500">Tahun belajar TKJ</p>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+            <div class="hero-stat rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
               <p class="text-3xl font-bold text-slate-950">20+</p>
               <p class="mt-2 text-sm text-slate-500">Proyek sekolah</p>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+            <div class="hero-stat rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
               <p class="text-3xl font-bold text-slate-950">100%</p>
               <p class="mt-2 text-sm text-slate-500">Semangat belajar</p>
             </div>
@@ -97,7 +163,7 @@
         <div class="relative">
           <div class="absolute -left-8 -top-8 h-40 w-40 rounded-full bg-fuchsia-200 blur-3xl"></div>
           <div class="absolute -right-8 bottom-0 h-48 w-48 rounded-full bg-sky-200 blur-3xl"></div>
-          <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-soft">
+          <div class="hero-image relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-soft">
             <div class="rounded-[1.75rem] overflow-hidden border-4 border-white shadow-2xl">
               <img src="image/main-face.png" alt="Muhammad Zizaudin Zidane" class="h-[360px] w-full object-cover" loading="eager">
             </div>
@@ -270,5 +336,14 @@
   <footer class="border-t border-slate-200 bg-white py-8">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">© 2026 Muhammad Zizaudin Zidane. Dibuat untuk tugas sekolah dan presentasi pribadi.</div>
   </footer>
+
+  <script>
+    function navigateWithAnimation(url) {
+      document.body.classList.add('page-exit');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 350);
+    }
+  </script>
 </body>
 </html>

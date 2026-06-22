@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyek — Muhammad Zizaudin Zidane</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes pageOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.98) translateY(20px); }
+    }
+    @keyframes pageIn {
+      0% { opacity: 0; transform: scale(0.98) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(14, 165, 233, 0.3)); }
+      50% { filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.5)); }
+    }
+    
+    body.page-exit { animation: pageOut 0.35s cubic-bezier(0.87, 0, 0.13, 1) forwards; }
+    body { animation: pageIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .observe-fade { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .observe-fade.visible { opacity: 1; transform: translateY(0); }
+
+    .project-item { transition: all 0.3s ease; }
+    .project-item:hover { background: rgba(56, 189, 248, 0.08); }
+    .project-item.active {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .project-item.active .project-item-dot {
+      background: #0ea5e9;
+      box-shadow: 0 0 8px rgba(14, 165, 233, 0.35);
+    }
+    .project-item.active .project-item-title { color: #0f172a; }
+    .project-item.active .project-item-cat { color: #0ea5e9; }
+
+    .detail-enter { animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .img-showcase {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-showcase:hover { transform: scale(1.02); }
+
+    .feature-chip {
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-chip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+
+    .tech-tag {
+      transition: all 0.2s ease;
+    }
+    .tech-tag:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.3);
+      color: #0ea5e9;
+    }
+
+    .screenshot-thumb {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .screenshot-thumb:hover {
+      border-color: rgba(15, 23, 42, 0.15);
+      transform: translateY(-2px);
+    }
+    .screenshot-thumb.active-thumb {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
+    }
+
+    .mobile-project-tab {
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .mobile-project-tab.active-tab {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.2);
+      color: #0ea5e9;
+    }
+    
+    .nav-btn { position: relative; overflow: hidden; }
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(14, 165, 233, 0.15); }
+    .nav-btn:active { transform: scale(0.98); }
+    .nav-btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    @keyframes contentSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .sidebar-animate { animation: contentSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .detail-animate { animation: contentSlide 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards; }
+  </style>
+</head>
+<body class="bg-white text-slate-950 antialiased no-scrollbar">
+
+  <!-- Background Blobs -->
+  <div class="fixed top-[-200px] left-[-100px] w-[500px] h-[500px] rounded-full bg-sky-200 opacity-[0.35] blur-[120px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-200px] right-[-100px] w-[500px] h-[500px] rounded-full bg-fuchsia-200 opacity-[0.35] blur-[120px] pointer-events-none z-0"></div>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-fuchsia-500 text-white font-bold">MZ</span>
+        <div>
+          <p class="text-sm font-semibold text-slate-950">Muhammad Zizaudin Zidane</p>
+          <p class="text-xs text-slate-500">Siswa TKJ • IDN Boarding School</p>
+        </div>
+      </div>
+      <button onclick="navigateWithAnimation('main.html')" class="nav-btn inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition">Back to Main</button>
+    </div>
+  </header>
+
+  <!-- Section -->
+  <section id="projects" class="relative pt-28 pb-24 md:py-32 min-h-screen">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Header -->
+      <div class="observe-fade mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Portofolio</span>
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-3">
+          Proyek yang pernah saya <span class="font-serif-italic text-emerald-400">garap</span>
+        </h2>
+        <p class="text-slate-500 text-base mt-4 max-w-xl">Klik proyek di sidebar untuk melihat detail lengkap termasuk fitur, teknologi, dan tangkapan layar.</p>
+      </div>
+
+      <!-- Mobile Tab Selector -->
+      <div class="md:hidden flex gap-2 mb-6 overflow-x-auto no-scrollbar pb-2" id="mobile-tabs">
+        <!-- Filled by JS -->
+      </div>
+
+      <div class="flex gap-6 lg:gap-8">
+        <!-- ===== SIDEBAR ===== -->
+        <div class="hidden md:block w-80 flex-shrink-0">
+          <div class="sticky top-24 space-y-2" id="project-sidebar">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <!-- ===== DETAIL PANEL ===== -->
+        <div class="flex-1 min-w-0" id="detail-panel">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ===== PROJECT DATA =====
+    const projects = [
+      {
+        id: 'ecommerce',
+        title: 'E-Commerce Platform',
+        category: 'Web App',
+        categoryColor: 'emerald',
+        year: '2024',
+        status: 'Production',
+        client: 'PT Retail Nusantara',
+        role: 'Lead Developer',
+        duration: '6 bulan',
+        description: 'Platform e-commerce modern yang dibangun untuk menangani ribuan transaksi harian. Fitur utama mencakup catalog management dengan filter dinamis, keranjang belanja real-time, integrasi multi payment gateway (Midtrans, Xendit, Stripe), serta admin dashboard untuk mengelola produk, pesanan, dan laporan penjualan.',
+        challenge: 'Tantangan utama adalah memastikan konsistensi stok pada saat flash sale dengan traffic tinggi. Saya mengimplementasikan optimistic locking dan queue system menggunakan Redis untuk menangani konkurensi, sehingga tidak ada overselling meskipun 5000+ user melakukan checkout bersamaan.',
+        images: [
+          'https://picsum.photos/seed/ecom-home/800/450.jpg',
+          'https://picsum.photos/seed/ecom-product/800/450.jpg',
+          'https://picsum.photos/seed/ecom-cart/800/450.jpg',
+          'https://picsum.photos/seed/ecom-admin/800/450.jpg'
+        ],
+        features: [
+          'Catalog dengan filter, sort, dan search real-time (Elasticsearch)',
+          'Multi payment gateway integration (Midtrans, Xendit, Stripe)',
+          'Real-time cart sync antar device via WebSocket',
+          'Admin dashboard dengan analytics & export laporan',
+          'Inventory management dengan optimistic locking',
+          'Order tracking dengan notifikasi email & push',
+          'Voucher & promo system dengan aturan fleksibel',
+          'Responsive design (mobile-first approach)'
+        ],
+        tech: ['Next.js 14', 'TypeScript', 'Prisma', 'PostgreSQL', 'Redis', 'Elasticsearch', 'Tailwind CSS', 'Stripe', 'Midtrans', 'Docker', 'Vercel'],
+        metrics: [
+          { label: 'Daily Transactions', value: '2,500+' },
+          { label: 'Load Time', value: '<1.2s' },
+          { label: 'Uptime', value: '99.9%' },
+          { label: 'Lighthouse Score', value: '96' }
+        ],
+        links: {
+          live: '#',
+          github: '#',
+          case_study: '#'
+        }
+      },
+      {
+        id: 'fitness',
+        title: 'Fitness Tracker App',
+        category: 'Mobile App',
+        categoryColor: 'blue',
+        year: '2024',
+        status: 'Production',
+        client: 'FitLife Indonesia',
+        role: 'Full-Stack Developer',
+        duration: '4 bulan',
+        description: 'Aplikasi pelacak kebugaran yang menggunakan AI untuk memberikan rekomendasi workout yang dipersonalisasi berdasarkan riwayat exercise, kondisi fisik user, dan tujuan kebugaran. Dilengkapi dengan progress tracking visual, meal planner, dan social feature untuk berkompetisi dengan teman.',
+        challenge: 'Mengintegrasikan model machine learning ke dalam mobile app dengan latensi rendah. Saya membangun API terpisah menggunakan Python FastAPI yang melayani model TensorFlow Lite, dengan response time rata-rata 200ms. Model di-retrain setiap minggu berdasarkan data baru.',
+        images: [
+          'https://picsum.photos/seed/fit-dashboard/800/450.jpg',
+          'https://picsum.photos/seed/fit-workout/800/450.jpg',
+          'https://picsum.photos/seed/fit-progress/800/450.jpg',
+          'https://picsum.photos/seed/fit-social/800/450.jpg'
+        ],
+        features: [
+          'AI-powered workout recommendation (TensorFlow Lite)',
+          'Progress tracking dengan grafik interaktif',
+          'Meal planner & calorie counter',
+          'Social leaderboard & challenges',
+          'Integration dengan Apple Health & Google Fit',
+          'Offline mode untuk workout tanpa internet',
+          'Push notification reminder yang cerdas',
+          'Dark & light mode theme'
+        ],
+        tech: ['React Native', 'Expo', 'Python', 'FastAPI', 'TensorFlow Lite', 'Firebase', 'Cloud Functions', 'Chart.js', 'Redux'],
+        metrics: [
+          { label: 'Active Users', value: '12,000+' },
+          { label: 'App Rating', value: '4.8★' },
+          { label: 'AI Response', value: '<200ms' },
+          { label: 'Retention (30d)', value: '68%' }
+        ],
+        links: {
+          live: '#',
+          github: '#',
+          case_study: null
+        }
+      },
+      {
+        id: 'saas-dashboard',
+        title: 'SaaS Analytics Dashboard',
+        category: 'UI/UX Design',
+        categoryColor: 'purple',
+        year: '2023',
+        status: 'Delivered',
+        client: 'DataViz Corp',
+        role: 'UI/UX Lead',
+        duration: '3 bulan',
+        description: 'Desain lengkap sistem dashboard analytics untuk platform SaaS B2B. Mencakup design system dengan 200+ komponen, 15 halaman dashboard, onboarding flow, dan documentation. Desain difokuskan pada data density yang tinggi namun tetap readable dan mudah dinavigasi.',
+        challenge: 'Klien membutuhkan dashboard yang bisa menampilkan 50+ metrik tanpa overwhelming. Saya menerapkan progressive disclosure pattern — informasi utama langsung terlihat, detail tersedia melalui drill-down. User testing menunjukkan 40% peningkatan task completion rate dibanding design sebelumnya.',
+        images: [
+          'https://picsum.photos/seed/saas-overview/800/450.jpg',
+          'https://picsum.photos/seed/saas-charts/800/450.jpg',
+          'https://picsum.photos/seed/saas-table/800/450.jpg',
+          'https://picsum.photos/seed/saas-settings/800/450.jpg'
+        ],
+        features: [
+          'Design system dengan 200+ komponen & tokens',
+          '15 halaman dashboard (overview, revenue, users, dll)',
+          'Progressive disclosure untuk data density tinggi',
+          'Dark mode & light mode support',
+          'Onboarding flow dengan 5 step wizard',
+          'Interactive data visualization patterns',
+          'Responsive layout untuk tablet & desktop',
+          'Complete Figma documentation & handoff'
+        ],
+        tech: ['Figma', 'Framer', 'Design Tokens', 'Auto Layout', 'Variables', 'Prototyping', 'User Testing', 'Maze'],
+        metrics: [
+          { label: 'Components', value: '200+' },
+          { label: 'Task Completion', value: '+40%' },
+          { label: 'Pages', value: '15' },
+          { label: 'User Test Score', value: '92%' }
+        ],
+        links: {
+          live: '#',
+          github: null,
+          case_study: '#'
+        }
+      },
+      {
+        id: 'social-platform',
+        title: 'Social Media Platform',
+        category: 'Web App',
+        categoryColor: 'emerald',
+        year: '2023',
+        status: 'Production',
+        client: 'Kreasi Komunitas',
+        role: 'Backend Lead',
+        duration: '5 bulan',
+        description: 'Platform media sosial khusus untuk komunitas kreatif di Indonesia. Fitur utama adalah content sharing dengan format multimedia (gambar, video pendek, artikel), real-time chat room, dan sistem kolaborasi kreatif di mana user bisa membuat project bersama secara real-time.',
+        challenge: 'Real-time collaboration membutuhkan arsitektur yang robust. Saya mendesain sistem menggunakan CRDT (Conflict-free Replicated Data Types) untuk menangani concurrent editing pada project kolaborasi, dikombinasikan dengan WebSocket untuk notifikasi real-time. Hasilnya, 20+ user bisa edit dokumen bersamaan tanpa konflik.',
+        images: [
+          'https://picsum.photos/seed/social-feed/800/450.jpg',
+          'https://picsum.photos/seed/social-chat/800/450.jpg',
+          'https://picsum.photos/seed/social-collab/800/450.jpg',
+          'https://picsum.photos/seed/social-profile/800/450.jpg'
+        ],
+        features: [
+          'Multimedia content feed dengan infinite scroll',
+          'Real-time chat room (group & direct)',
+          'Collaborative project workspace (CRDT-based)',
+          'Content recommendation algorithm',
+          'Video upload & transcoding pipeline',
+          'Push notification system (FCM & Web Push)',
+          'Content moderation dengan AI flagging',
+          'Analytics dashboard untuk content creator'
+        ],
+        tech: ['Vue.js 3', 'Node.js', 'Socket.io', 'Yjs (CRDT)', 'PostgreSQL', 'Redis', 'AWS S3', 'FFmpeg', 'Elasticsearch', 'Docker'],
+        metrics: [
+          { label: 'Registered Users', value: '25,000+' },
+          { label: 'Daily Active', value: '5,000+' },
+          { label: 'Messages/day', value: '100K+' },
+          { label: 'Avg Response', value: '<50ms' }
+        ],
+        links: {
+          live: '#',
+          github: '#',
+          case_study: '#'
+        }
+      },
+      {
+        id: 'food-delivery',
+        title: 'Food Delivery App',
+        category: 'Mobile App',
+        categoryColor: 'blue',
+        year: '2023',
+        status: 'Production',
+        client: 'MakanYuk',
+        role: 'Mobile Developer',
+        duration: '4 bulan',
+        description: 'Aplikasi pesan antar makanan dengan 3 app terpisah: customer app, merchant app, dan driver app. Customer bisa melihat menu, memesan, dan melacak pengiriman secara real-time. Merchant mengelola menu & pesanan. Driver menerima order & navigasi ke lokasi.',
+        challenge: 'Membangun 3 app yang sinkron secara real-time dengan latensi rendah. Saya mengimplementasikan event-driven architecture menggunakan Redis Pub/Sub sebagai message broker, sehingga perubahan status order dari driver langsung terupdate di customer app dalam <500ms, termasuk live location tracking via Google Maps.',
+        images: [
+          'https://picsum.photos/seed/food-home/800/450.jpg',
+          'https://picsum.photos/seed/food-tracking/800/450.jpg',
+          'https://picsum.photos/seed/food-merchant/800/450.jpg',
+          'https://picsum.photos/seed/food-driver/800/450.jpg'
+        ],
+        features: [
+          '3 app: Customer, Merchant, Driver',
+          'Live order tracking dengan Google Maps',
+          'Real-time sync via Redis Pub/Sub',
+          'Push notification untuk setiap status update',
+          'Menu management & photo upload untuk merchant',
+          'Smart routing algorithm untuk driver',
+          'Promo & voucher management system',
+          'Rating & review system'
+        ],
+        tech: ['Flutter', 'Dart', 'Go', 'Redis Pub/Sub', 'PostgreSQL', 'Google Maps API', 'Firebase', 'Push Notifications', 'AWS EC2'],
+        metrics: [
+          { label: 'Orders/day', value: '1,500+' },
+          { label: 'Merchant', value: '200+' },
+          { label: 'Driver', value: '500+' },
+          { label: 'Sync Latency', value: '<500ms' }
+        ],
+        links: {
+          live: '#',
+          github: '#',
+          case_study: null
+        }
+      },
+      {
+        id: 'brand-identity',
+        title: 'Brand Identity System',
+        category: 'UI/UX Design',
+        categoryColor: 'purple',
+        year: '2023',
+        status: 'Delivered',
+        client: 'BatikLux',
+        role: 'Brand Designer',
+        duration: '2 bulan',
+        description: 'Sistem identitas visual lengkap untuk brand fashion lokal premium yang memadukan batik tradisional dengan estetika modern. Mencakup logo, tipografi, palet warna, pattern system, packaging design, dan brand guidelines berisi 60+ halaman untuk memastikan konsistensi di semua touchpoint.',
+        challenge: 'Menciptakan identitas yang terasa "premium" namun tetap "Indonesian" tanpa berkesan kuno. Saya melakukan riset mendalam terhadap motif batik tertentu, lalu mengabstraksikannya menjadi pattern modern. Hasilnya, brand berhasil meningkatkan price perception sebesar 35% berdasarkan survey pelanggan.',
+        images: [
+          'https://picsum.photos/seed/brand-logo/800/450.jpg',
+          'https://picsum.photos/seed/brand-pattern/800/450.jpg',
+          'https://picsum.photos/seed/brand-packaging/800/450.jpg',
+          'https://picsum.photos/seed/brand-guidelines/800/450.jpg'
+        ],
+        features: [
+          'Logo system (primary, secondary, icon, favicon)',
+          'Custom pattern system berbasis motif batik',
+          'Tipografi pairing (serif + sans-serif)',
+          'Color palette dengan accessibility compliance',
+          'Packaging design (box, bag, tag, wrapping)',
+          'Social media template kit (30+ templates)',
+          'Brand guidelines 60+ halaman',
+          'Merchandise design (tote bag, pin, stiker)'
+        ],
+        tech: ['Adobe Illustrator', 'Figma', 'Photoshop', 'InDesign', 'Color System', 'Typography', 'Print Design'],
+        metrics: [
+          { label: 'Brand Assets', value: '150+' },
+          { label: 'Guidelines Pages', value: '60+' },
+          { label: 'Price Perception', value: '+35%' },
+          { label: 'Brand Recall', value: '82%' }
+        ],
+        links: {
+          live: '#',
+          github: null,
+          case_study: '#'
+        }
+      }
+    ];
+
+    const colorMap = {
+      emerald: { bg: 'rgba(16,185,129,0.1)', text: '#34d399', border: 'rgba(16,185,129,0.2)', dot: '#10b981' },
+      blue: { bg: 'rgba(59,130,246,0.1)', text: '#60a5fa', border: 'rgba(59,130,246,0.2)', dot: '#3b82f6' },
+      purple: { bg: 'rgba(168,85,247,0.1)', text: '#c084fc', border: 'rgba(168,85,247,0.2)', dot: '#a855f7' }
+    };
+
+    let activeProject = projects[0].id;
+    let activeImageIdx = 0;
+
+    // ===== RENDER SIDEBAR =====
+    function renderSidebar() {
+      const sidebar = document.getElementById('project-sidebar');
+      const mobileTabs = document.getElementById('mobile-tabs');
+
+      sidebar.innerHTML = projects.map((p, i) => {
+        const c = colorMap[p.categoryColor];
+        const isActive = p.id === activeProject;
+        return `
+          <button onclick="selectProject('${p.id}')" class="project-item w-full text-left px-4 py-3.5 rounded-xl border ${isActive ? 'active' : 'border-slate-200'}" data-id="${p.id}">
+            <div class="flex items-start gap-3">
+              <div class="project-item-dot w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 transition-all duration-300" style="background: ${isActive ? c.dot : 'rgba(15,23,42,0.12)'}; ${isActive ? 'box-shadow: 0 0 8px ' + c.dot + '50' : ''}"></div>
+              <div class="min-w-0">
+                <div class="project-item-title text-sm font-medium transition-colors duration-200 ${isActive ? 'text-slate-950' : 'text-slate-700'} truncate">${p.title}</div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="project-item-cat text-[10px] font-medium uppercase tracking-wider transition-colors duration-200" style="color: ${isActive ? c.text : '#475569'}">${p.category}</span>
+                  <span class="text-[10px] text-slate-700">•</span>
+                  <span class="text-[10px] text-slate-600">${p.year}</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      mobileTabs.innerHTML = projects.map(p => {
+        const isActive = p.id === activeProject;
+        return `<button onclick="selectProject('${p.id}')" class="mobile-project-tab text-xs font-medium px-4 py-2 rounded-full border ${isActive ? 'active-tab' : 'border-slate-200 text-slate-600 bg-slate-50'}">${p.title}</button>`;
+      }).join('');
+    }
+
+    // ===== RENDER DETAIL =====
+    function renderDetail(projectId) {
+      const p = projects.find(pr => pr.id === projectId);
+      if (!p) return;
+      const c = colorMap[p.categoryColor];
+      activeImageIdx = 0;
+
+      const panel = document.getElementById('detail-panel');
+      panel.innerHTML = `
+        <div class="detail-enter">
+          <!-- Main Image -->
+          <div class="relative rounded-2xl overflow-hidden mb-4 img-showcase border border-slate-200 bg-white">
+            <img id="main-image" src="${p.images[0]}" alt="${p.title}" class="w-full aspect-video object-cover" />
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-sm" style="background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border};">${p.category}</span>
+              <span class="text-[10px] font-medium px-3 py-1 rounded-full backdrop-blur-sm bg-slate-100 text-slate-900 border border-slate-200">${p.status}</span>
+            </div>
+          </div>
+
+          <!-- Thumbnail Row -->
+          <div class="flex gap-3 mb-8 overflow-x-auto no-scrollbar">
+            ${p.images.map((img, i) => `
+              <button onclick="changeImage('${p.id}', ${i})" class="screenshot-thumb flex-shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 ${i === 0 ? 'active-thumb border-emerald-500' : 'border-slate-200'}">
+                <img src="${img}" alt="" class="w-full h-full object-cover" />
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Title & Meta -->
+          <div class="mb-8">
+            <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-slate-950 mb-3">${p.title}</h3>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i>
+                <span class="text-slate-600">${p.client}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4 text-slate-500"></i>
+                <span class="text-slate-600">${p.role}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i>
+                <span class="text-slate-600">${p.duration}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+                <span class="text-slate-600">${p.year}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Links -->
+          <div class="flex flex-wrap gap-3 mb-10">
+            ${p.links.live ? `
+              <a href="${p.links.live}" class="inline-flex items-center gap-2 bg-sky-600 text-white text-xs font-medium px-5 py-2.5 rounded-full hover:bg-sky-500 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+              </a>` : ''}
+            ${p.links.github ? `
+              <a href="${p.links.github}" class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-900 text-xs font-medium px-5 py-2.5 rounded-full hover:bg-slate-200 transition-all">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Code
+              </a>` : ''}
+            ${p.links.case_study ? `
+              <a href="${p.links.case_study}" class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-900 text-xs font-medium px-5 py-2.5 rounded-full hover:bg-slate-200 transition-all">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Case Study
+              </a>` : ''}
+          </div>
+
+          <!-- Metrics -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+            ${p.metrics.map(m => `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                <div class="text-xl md:text-2xl font-semibold text-slate-950">${m.value}</div>
+                <div class="text-[10px] text-slate-500 mt-1 uppercase tracking-wider">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Description -->
+          <div class="mb-8">
+            <h4 class="text-sm font-medium text-slate-950 mb-3 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4" style="color: ${c.text}"></i> Deskripsi Proyek
+            </h4>
+            <p class="text-sm text-slate-600 font-light leading-relaxed">${p.description}</p>
+          </div>
+
+          <!-- Challenge -->
+          <div class="mb-8 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h4 class="text-sm font-medium text-slate-950 mb-3 flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> Tantangan & Solusi
+            </h4>
+            <p class="text-sm text-slate-600 font-light leading-relaxed">${p.challenge}</p>
+          </div>
+
+          <!-- Features -->
+          <div class="mb-8">
+            <h4 class="text-sm font-medium text-slate-950 mb-4 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4" style="color: ${c.text}"></i> Fitur Utama
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${p.features.map((f, i) => `
+                <div class="feature-chip flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+                  <span class="text-[10px] font-bold mt-0.5 flex-shrink-0 w-5 h-5 rounded-md flex items-center justify-center" style="background: ${c.bg}; color: ${c.text}">${String(i + 1).padStart(2, '0')}</span>
+                  <span class="text-sm text-slate-600 font-light">${f}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Tech Stack -->
+          <div>
+            <h4 class="text-sm font-medium text-slate-950 mb-4 flex items-center gap-2">
+              <i data-lucide="code-2" class="w-4 h-4" style="color: ${c.text}"></i> Tech Stack
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              ${p.tech.map(t => `
+                <span class="tech-tag text-xs text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full cursor-default">${t}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    // ===== SELECT PROJECT =====
+    function selectProject(id) {
+      if (id === activeProject) return;
+      activeProject = id;
+      renderSidebar();
+      renderDetail(id);
+    }
+
+    // ===== CHANGE IMAGE =====
+    function changeImage(projectId, idx) {
+      const p = projects.find(pr => pr.id === projectId);
+      if (!p || idx === activeImageIdx) return;
+      activeImageIdx = idx;
+
+      const mainImg = document.getElementById('main-image');
+      mainImg.style.opacity = '0';
+      mainImg.style.transition = 'opacity 0.3s ease';
+
+      setTimeout(() => {
+        mainImg.src = p.images[idx];
+        mainImg.style.opacity = '1';
+      }, 200);
+
+      // Update thumbs
+      document.querySelectorAll('.screenshot-thumb').forEach((thumb, i) => {
+        if (i === idx) {
+          thumb.classList.add('active-thumb');
+          thumb.style.borderColor = '#10b981';
+          thumb.style.boxShadow = '0 0 10px rgba(16,185,129,0.2)';
+        } else {
+          thumb.classList.remove('active-thumb');
+          thumb.style.borderColor = 'rgba(255,255,255,0.1)';
+          thumb.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    // ===== SCROLL OBSERVER =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.observe-fade').forEach(el => observer.observe(el));
+
+    // ===== INIT =====
+    renderSidebar();
+    renderDetail(activeProject);
+
+    // ===== NAVIGATION ANIMATION =====
+    function navigateWithAnimation(url) {
+      document.body.classList.add('page-exit');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 350);
+    }
+  </script>
+</body>
+</html>
